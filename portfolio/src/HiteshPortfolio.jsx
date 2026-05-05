@@ -51,6 +51,14 @@ const EXPERIENCES = [
 
 const PROJECTS = [
   {
+    title: "Job Seeker Platform",
+    desc: "AI-powered job search assistant deployed on Hugging Face Spaces — helps candidates discover and tailor applications to relevant roles.",
+    tags: ["Python", "Hugging Face Spaces", "LLM"],
+    type: "AI Agent",
+    github: "https://github.com/hiteshbisht11/job-seeker",
+    demo: "https://huggingface.co/spaces/hitesh1110/job-seeker",
+  },
+  {
     title: "Real-Time Financial Risk Intelligence Platform",
     desc: "Transaction risk scoring API processing 1K–2K transactions/min at p95 latency under 150ms. Fraud detection model (LightGBM/XGBoost) on 750K+ transactions achieving PR-AUC: 0.89 and Recall: 78% at 5% FPR.",
     tags: ["LightGBM", "Kafka", "Redis", "Feast", "FastAPI", "MLflow", "Prometheus"],
@@ -280,7 +288,10 @@ export default function Portfolio() {
                 <div key={i} className="project-card" style={fadeIn("Projects", i * 0.1)}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
                     <span style={{ ...TYPE_COLORS[p.type], fontFamily: "'Source Sans 3', sans-serif", fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "4px 10px", borderRadius: 20 }}>{p.type}</span>
-                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: 12, color: "#888780", textDecoration: "none", border: "0.5px solid #D3D1C7", padding: "3px 10px", borderRadius: 4 }}>GitHub →</a>}
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: 12, color: "#534AB7", textDecoration: "none", border: "0.5px solid #D0CEFC", background: "#EEEDFE", padding: "3px 10px", borderRadius: 4 }}>Live →</a>}
+                      {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: 12, color: "#888780", textDecoration: "none", border: "0.5px solid #D3D1C7", padding: "3px 10px", borderRadius: 4 }}>GitHub →</a>}
+                    </div>
                   </div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: 20, color: "#1C1C1A", lineHeight: 1.3, marginBottom: 10 }}>{p.title}</h3>
                   <p style={{ fontFamily: "'Source Sans 3', sans-serif", fontSize: 15, fontWeight: 300, color: "#5F5E5A", lineHeight: 1.65, marginBottom: 16 }}>{p.desc}</p>
